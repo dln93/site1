@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon Femme Miracle — by Chareenat | Livry-Gargan</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts : Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icônes Lucide via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F2',
+            terracotta: '#B86B52',
+            terracottaDark: '#9A543E',
+            blush: '#E8CFC5',
+            sand: '#EFE4DC',
+            espresso: '#2B211E',
+            muted: '#6B5D57',
+            gold: '#C5A059',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 14px 36px -12px rgba(43, 33, 30, 0.12)',
+            card: '0 6px 24px -8px rgba(43, 33, 30, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F2;
+      color: #2B211E;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    /* Animations douces au scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Onglet actif */
+    .tab-btn.active {
+      background-color: #2B211E;
+      color: #FAF6F2;
+      border-color: #2B211E;
+    }
+    /* Focus élégant */
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #B86B52;
+      box-shadow: 0 0 0 3px rgba(184, 107, 82, 0.16);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-espresso pb-20 md:pb-0">
+
+  <!-- ===================================================================== -->
+  <!-- 1. HEADER STICKY ÉLÉGANT                                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#accueil" class="flex items-center gap-3 group shrink-0">
+        <span class="w-10 h-10 rounded-full bg-terracotta/15 border border-gold/40 flex items-center justify-center text-terracotta">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </span>
+        <div>
+          <span class="brand-name block font-serif-display text-xl sm:text-2xl font-semibold tracking-wide text-espresso leading-none">
+            Salon Femme Miracle
+          </span>
+          <span class="brand-sub block text-[10px] uppercase tracking-[0.22em] text-muted mt-0.5">
+            by Chareenat
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#prestations" class="hover:text-terracotta transition-colors">Prestations</a>
+        <a href="#galerie" class="hover:text-terracotta transition-colors">Galerie</a>
+        <a href="#infos-rdv" class="hover:text-terracotta transition-colors">Infos RDV</a>
+        <a href="#acces" class="hover:text-terracotta transition-colors">Accès &amp; Horaires</a>
+      </nav>
+
+      <!-- Actions Header -->
+      <div class="flex items-center gap-2.5">
+        <a href="#" data-instagram-link target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-sand bg-white/80 hover:border-terracotta/50 text-xs font-medium text-espresso transition">
+          <i data-lucide="instagram" class="w-3.5 h-3.5 text-terracotta"></i>
+          <span>@<span class="brand-ig">salonfemmemiracle</span></span>
+        </a>
+        <a href="#reservation"
+           class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs sm:text-sm font-medium transition-all shadow-soft">
+          <i data-lucide="message-square" class="w-4 h-4"></i>
+          <span>Réserver par SMS</span>
+        </a>
+        <!-- Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu"
+                class="lg:hidden p-2.5 rounded-full border border-sand bg-white/80 text-espresso hover:bg-sand/60 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tiroir Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-sand bg-cream px-4 py-4 space-y-1.5 shadow-soft">
+      <a href="#prestations" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-sand/60">Prestations &amp; Tarifs</a>
+      <a href="#galerie" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-sand/60">Galerie Avant / Après</a>
+      <a href="#infos-rdv" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-sand/60">Comment prendre RDV ?</a>
+      <a href="#acces" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-sand/60">Accès &amp; Horaires</a>
+      <div class="pt-2 flex flex-col gap-2">
+        <a href="#" data-instagram-link target="_blank" rel="noopener noreferrer"
+           class="mobile-link inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-full border border-sand bg-white text-espresso text-sm font-medium">
+          <i data-lucide="instagram" class="w-4 h-4 text-terracotta"></i>
+          Instagram @<span class="brand-ig">salonfemmemiracle</span>
+        </a>
+        <a href="#reservation"
+           class="mobile-link inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-espresso text-cream text-sm font-medium">
+          <i data-lucide="message-square" class="w-4 h-4"></i>
+          Réserver par SMS
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. SECTION HERO                                                       -->
+    <!-- ===================================================================== -->
+    <section id="accueil" class="relative overflow-hidden py-14 sm:py-20 lg:py-24">
+      <!-- Halos décoratifs doux -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blush/55 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Colonne texte -->
+          <div class="lg:col-span-7 text-center lg:text-left reveal">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush/65 border border-terracotta/25 text-xs font-medium uppercase tracking-[0.16em] text-espresso mb-6">
+              <i data-lucide="award" class="w-3.5 h-3.5 text-terracotta"></i>
+              <span class="brand-badge">Travail avec diplôme</span>
+            </span>
+
+            <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-espresso leading-[1.08] tracking-tight">
+              Sublimez votre regard &amp; vos lèvres à Livry-Gargan
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+              Extensions de cils sur-mesure, rehaussement technique Corée, Brow lift, maquillage permanent des sourcils et Nano Baby Lips dans un cocon chaleureux et intimiste.
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <a href="#reservation"
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-espresso hover:bg-terracotta text-cream text-sm font-medium transition-all shadow-soft">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Réserver par SMS
+              </a>
+              <a href="#prestations"
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/85 border border-sand hover:border-terracotta/45 text-espresso text-sm font-medium transition-all">
+                Voir les tarifs
+                <i data-lucide="arrow-down-right" class="w-4 h-4 text-terracotta"></i>
+              </a>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center lg:justify-start">
+              <a href="#" data-instagram-link target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-terracotta hover:text-espresso transition">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+                <span>Découvrir nos réalisations sur @<span class="brand-ig">salonfemmemiracle</span></span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Colonne visuelle : photo de la cabine -->
+          <div class="lg:col-span-5 reveal">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <div class="aspect-[4/5] rounded-[2rem] overflow-hidden border-4 border-white shadow-soft bg-sand relative">
+                <img src="https://www.hebergement-photo.fr/uploads/20261229/15baf0f28a6c680fd36aba2d07e914135d3fd4c3.jpg"
+                     alt="Cabine terracotta chaleureuse du Salon Femme Miracle"
+                     class="w-full h-full object-cover"
+                     onerror="handleImageError(this, 'images/salon-cabine.jpg', 'Cabine & Accueil du Salon')" />
+              </div>
+              <div class="absolute -bottom-5 -left-3 sm:-left-6 bg-white/95 backdrop-blur rounded-2xl p-4 shadow-soft border border-sand max-w-[240px]">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-terracotta/15 flex items-center justify-center text-terracotta shrink-0">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold text-espresso">Livry-Gargan (93190)</p>
+                    <p class="text-[11px] text-muted leading-snug">73 All. Dupleix — sur RDV</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. PRESTATIONS & TARIFS (avec filtres par onglets)                    -->
+    <!-- ===================================================================== -->
+    <section id="prestations" class="py-20 bg-white/65 border-y border-sand">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">La Carte</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso mt-2">
+            Prestations &amp; Tarifs
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-muted font-light">
+            Sélectionnez une catégorie puis cliquez sur <strong>« Réserver ce soin »</strong> pour préparer automatiquement votre SMS.
+          </p>
+        </div>
+
+        <!-- Onglets de catégories -->
+        <div id="category-tabs" class="mt-10 flex flex-wrap items-center justify-center gap-2.5 reveal"></div>
+
+        <!-- Grille des prestations -->
+        <div id="services-grid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. GALERIE AVANT / APRÈS                                              -->
+    <!-- ===================================================================== -->
+    <section id="galerie" class="py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">Réalisations</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso mt-2">
+            Galerie Avant / Après
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-muted font-light">
+            Un aperçu de nos poses d'extensions, rehaussements, sourcils et Nano Baby Lips réalisés avec soin.
+          </p>
+        </div>
+
+        <div id="gallery-grid" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal"></div>
+
+        <div class="mt-10 text-center reveal">
+          <a href="#" data-instagram-link target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white border border-sand hover:border-terracotta hover:bg-terracotta hover:text-cream text-espresso text-sm font-medium transition-all shadow-card">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>Voir plus sur Instagram (@<span class="brand-ig">salonfemmemiracle</span>)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. COMMENT PRENDRE RENDEZ-VOUS ? (Consignes maquillage permanent)     -->
+    <!-- ===================================================================== -->
+    <section id="infos-rdv" class="py-20 bg-sand/55 border-y border-sand">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">Consignes</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso mt-2">
+            Comment prendre rendez-vous ?
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-muted font-light">
+            Pour les prestations de <strong>maquillage permanent</strong>, merci de suivre ces étapes simples :
+          </p>
+        </div>
+
+        <div class="mt-12 grid md:grid-cols-2 gap-5 reveal">
+          <div class="bg-cream rounded-3xl p-6 sm:p-7 border border-sand shadow-card flex gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-terracotta text-cream font-serif-display text-xl font-bold flex items-center justify-center shrink-0">1</div>
+            <div>
+              <h3 class="text-base font-semibold text-espresso">Envoyer un SMS avec une photo</h3>
+              <p class="text-sm text-muted font-light mt-1.5 leading-relaxed">
+                Envoyez un SMS au <strong class="text-espresso brand-phone">07 82 49 95 64</strong> en joignant une photo de face montrant vos sourcils et votre nez (<strong>sans maquiller les sourcils</strong>).
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-6 sm:p-7 border border-sand shadow-card flex gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-terracotta text-cream font-serif-display text-xl font-bold flex items-center justify-center shrink-0">2</div>
+            <div>
+              <h3 class="text-base font-semibold text-espresso">Indiquer la date &amp; l'heure souhaitées</h3>
+              <p class="text-sm text-muted font-light mt-1.5 leading-relaxed">
+                Les créneaux de maquillage permanent sont disponibles du <strong>lundi au samedi à 10h00 ou à 13h00</strong>. Merci de réserver au moins <strong>1 semaine à l'avance</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-6 sm:p-7 border border-sand shadow-card flex gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-terracotta text-cream font-serif-display text-xl font-bold flex items-center justify-center shrink-0">3</div>
+            <div>
+              <h3 class="text-base font-semibold text-espresso">Validation du style &amp; de la couleur</h3>
+              <p class="text-sm text-muted font-light mt-1.5 leading-relaxed">
+                Nous échangeons avant votre séance sur la forme, la teinte des pigments organiques ou la nécessité éventuelle d'un <strong>détatouage</strong> préalable.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-blush/45 rounded-3xl p-6 sm:p-7 border border-terracotta/30 shadow-card flex gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-espresso text-gold font-serif-display text-xl font-bold flex items-center justify-center shrink-0">
+              <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-espresso">Rappel spécial Nano Baby Lips</h3>
+              <p class="text-sm text-espresso/85 font-light mt-1.5 leading-relaxed">
+                Avant une pigmentation des lèvres, il est recommandé de consulter votre médecin afin d'obtenir une ordonnance de <strong>valaciclovir</strong> pour prévenir l'apparition d'herpès labial.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. RÉSERVATION SMS INTERACTIVE                                        -->
+    <!-- ===================================================================== -->
+    <section id="reservation" class="py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-[2rem] p-7 sm:p-10 border border-sand shadow-soft reveal">
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">Réservation directe</span>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-espresso mt-2">
+              Réserver par SMS
+            </h2>
+            <p class="text-sm text-muted font-light mt-2">
+              Préparez votre message en quelques secondes : il s'ouvre directement dans votre application SMS.
+            </p>
+          </div>
+
+          <form id="sms-form" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Votre prénom</label>
+                <input id="client-name" type="text" placeholder="Ex : Sonia"
+                       class="w-full px-4 py-3 rounded-xl border border-sand bg-cream/65 text-sm text-espresso transition" />
+              </div>
+              <div>
+                <label for="client-service" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Prestation souhaitée</label>
+                <select id="client-service"
+                        class="w-full px-4 py-3 rounded-xl border border-sand bg-cream/65 text-sm text-espresso transition"></select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-slot" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Jour / créneau souhaité</label>
+                <input id="client-slot" type="text" placeholder="Ex : Samedi à 10h00"
+                       class="w-full px-4 py-3 rounded-xl border border-sand bg-cream/65 text-sm text-espresso transition" />
+              </div>
+              <div>
+                <label for="client-note" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Note optionnelle</label>
+                <input id="client-note" type="text" placeholder="Ex : J'envoie ma photo juste après"
+                       class="w-full px-4 py-3 rounded-xl border border-sand bg-cream/65 text-sm text-espresso transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sms-preview" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+                Aperçu du SMS pré-rempli
+              </label>
+              <textarea id="sms-preview" rows="3" readonly
+                        class="w-full px-4 py-3 rounded-xl border border-sand bg-sand/45 text-sm text-espresso/90 leading-relaxed resize-none"></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-3.5">
+              <a id="send-sms-btn" href="#"
+                 class="flex-1 inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-full bg-espresso hover:bg-terracotta text-cream text-sm font-semibold transition-all shadow-soft">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Envoyer par SMS
+              </a>
+              <button id="copy-phone-btn" type="button"
+                      class="sm:w-auto inline-flex items-center justify-center gap-2 py-4 px-6 rounded-full border border-sand bg-cream hover:border-terracotta text-espresso text-sm font-medium transition-all">
+                <i data-lucide="copy" class="w-4 h-4 text-terracotta"></i>
+                <span>Copier le numéro (<span class="brand-phone">07 82 49 95 64</span>)</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. ACCÈS, CONTACT & HORAIRES                                          -->
+    <!-- ===================================================================== -->
+    <section id="acces" class="py-20 bg-white/70 border-t border-sand">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">Nous trouver</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso mt-2">
+            Accès, Contact &amp; Horaires
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start reveal">
+          <!-- Tableau des horaires -->
+          <div class="lg:col-span-6 bg-cream rounded-3xl p-7 sm:p-8 border border-sand shadow-card">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-terracotta/15 flex items-center justify-center text-terracotta">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif-display text-2xl font-semibold text-espresso">Horaires d'ouverture</h3>
+            </div>
+            <ul id="hours-list" class="divide-y divide-sand/80 text-sm"></ul>
+          </div>
+
+          <!-- Adresse & Boutons d'itinéraire -->
+          <div class="lg:col-span-6 bg-cream rounded-3xl p-7 sm:p-8 border border-sand shadow-card flex flex-col justify-between space-y-6">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-terracotta/15 flex items-center justify-center text-terracotta">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-serif-display text-2xl font-semibold text-espresso">Adresse du salon</h3>
+              </div>
+              <p class="text-base sm:text-lg font-medium text-espresso brand-address">
+                73 All. Dupleix, 93190 Livry-Gargan
+              </p>
+              <p class="text-sm text-muted font-light mt-1.5">
+                Téléphone / SMS : <strong class="text-espresso brand-phone">07 82 49 95 64</strong>
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <a id="gmaps-link" href="#" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs sm:text-sm font-medium transition-all shadow-soft">
+                <i data-lucide="map" class="w-4 h-4"></i>
+                Y aller avec Google Maps
+              </a>
+              <a id="waze-link" href="#" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-white border border-sand hover:border-terracotta text-espresso text-xs sm:text-sm font-medium transition-all">
+                <i data-lucide="navigation" class="w-4 h-4 text-terracotta"></i>
+                Y aller avec Waze
+              </a>
+              <a href="#" data-instagram-link target="_blank" rel="noopener noreferrer"
+                 class="sm:col-span-2 inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-blush/55 border border-terracotta/25 hover:bg-terracotta hover:text-cream text-espresso text-xs sm:text-sm font-medium transition-all">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+                Page Instagram (@<span class="brand-ig">salonfemmemiracle</span>)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 9. FOOTER ÉPURÉ                                                       -->
+  <!-- ===================================================================== -->
+  <footer class="bg-espresso text-cream/85 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="text-center sm:text-left">
+        <span class="font-serif-display text-lg font-semibold text-cream">Salon Femme Miracle</span>
+        <span class="mx-2 text-cream/30">|</span>
+        <span class="text-cream/70">by Chareenat</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#prestations" class="hover:text-gold transition">Prestations</a>
+        <a href="#galerie" class="hover:text-gold transition">Galerie</a>
+        <a href="#reservation" class="hover:text-gold transition">Réserver</a>
+      </div>
+      <p class="text-cream/65">&copy; <span id="current-year">2026</span> Salon Femme Miracle — Livry-Gargan</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 8. BARRE FLOTTANTE MOBILE                                             -->
+  <!-- ===================================================================== -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 p-3 bg-cream/95 backdrop-blur-md border-t border-sand shadow-soft">
+    <a id="mobile-sticky-sms" href="#"
+       class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-espresso text-cream text-sm font-semibold shadow-soft active:scale-[0.99] transition">
+      <i data-lucide="message-square" class="w-4 h-4 text-gold"></i>
+      <span>Réserver par SMS — <span class="brand-phone">07 82 49 95 64</span></span>
+    </a>
+  </div>
+
+  <!-- Toast de confirmation (remplace alert) -->
+  <div id="toast" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-espresso text-cream text-xs font-medium shadow-soft flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
+    <span id="toast-message">Numéro copié !</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT & CONFIGURATION CENTRALISÉE                                -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Configuration centralisée du salon
+     */
+    const SALON_CONFIG = {
+      name: "Salon Femme Miracle",
+      subtitle: "by Chareenat",
+      badge: "Travail avec diplôme",
+      address: "73 All. Dupleix, 93190 Livry-Gargan",
+      phoneDisplay: "07 82 49 95 64",
+      phoneIntl: "+33782499564",
+      instagramHandle: "salonfemmemiracle",
+      horaires: [
+        { day: "Lundi", hours: "09h30 - 17h30" },
+        { day: "Mardi", hours: "11h00 - 17h30" },
+        { day: "Mercredi", hours: "09h30 - 17h30" },
+        { day: "Jeudi", hours: "09h30 - 17h30" },
+        { day: "Vendredi", hours: "09h30 - 17h30" },
+        { day: "Samedi", hours: "09h30 - 17h30" },
+        { day: "Dimanche", hours: "Fermé" }
+      ]
+    };
+
+    /**
+     * Données des prestations & tarifs filtrables par onglets
+     */
+    const SERVICES_DATA = [
+      {
+        id: "extensions",
+        label: "Extensions de cils",
+        items: [
+          { name: "Cils à cils léger", price: "50€", duration: "1h30", desc: "Effet naturel et délicat pour sublimer le regard au quotidien." },
+          { name: "Cils à cils complet", price: "60€", duration: "2h", desc: "Pose complète sur l'ensemble des cils pour un rendu fourni et élégant." },
+          { name: "Mixe", price: "55€", duration: "1h30", desc: "Alliance harmonieuse entre le cils à cils et le volume léger." },
+          { name: "Volume naturel noire et marron", price: "55€", duration: "1h30", desc: "Douceur et densité modulable, disponible en noir ou marron." },
+          { name: "Mascara naturel", price: "55€", duration: "1h30", desc: "Effet cil gainé façon mascara, propre et structuré." },
+          { name: "Kim K naturel", price: "60€", duration: "2h", desc: "Jeu de longueurs subtil pour un regard ouvert et sophistiqué." },
+          { name: "Foxy eyes L", price: "55€", duration: "1h30", desc: "Courbure L étirant le coin externe pour un effet œil de biche." },
+          { name: "Effet mouillé / Wet look", price: "60€", duration: "2h", desc: "Rendu tendance et structuré très apprécié (signature du salon)." },
+          { name: "Volume Russe noire et marron", price: "70€", duration: "2h10", desc: "Densité intense et soyeuse, en teinte noire ou marron." },
+          { name: "Kim K intense", price: "75€", duration: "2h30", desc: "Volume affirmé avec pointes marquées pour un regard glamour." },
+          { name: "Dépose", price: "5€ - 10€", duration: "20 min", desc: "Retrait en douceur des extensions sans abîmer vos cils naturels." }
+        ]
+      },
+      {
+        id: "rehaussement",
+        label: "Rehaussement & Brow Lift",
+        items: [
+          { name: "Rehaussement technique Corée + soin kératine offert", price: "40€", duration: "45 min - 1h", desc: "Courbure naturelle et respectueuse des cils avec soin kératine inclus." },
+          { name: "Brow lift + soin kératine offert", price: "50€", duration: "45 min - 1h", desc: "Sourcils disciplinés, restructurés et gainés avec soin kératine inclus." }
+        ]
+      },
+      {
+        id: "maquillage-permanent",
+        label: "Maquillage permanent, Lèvres & Détatouage",
+        items: [
+          { name: "Sourcils Poudré / Combo / Hairstroke poils à poils", price: "Sur devis", duration: "2h30 à 3h", desc: "Pigments organiques, tracé sur-mesure indolore pour un résultat naturel." },
+          { name: "Nano Baby Lips", price: "150€", duration: "2h à 3h", desc: "Encre organique. Retouche à 3 mois obligatoire pour les lèvres foncées." },
+          { name: "Détatouage produit As Company", price: "Sur devis", duration: "Sur RDV", desc: "Solution douce aidant à absorber l'ancien pigment sous la peau." }
+        ]
+      }
+    ];
+
+    /**
+     * Galerie Avant / Après (emplacements locaux dans images/)
+     */
+    const GALLERY_ITEMS = [
+      { file: "https://www.hebergement-photo.fr/uploads/20261229/15baf0f28a6c680fd36aba2d07e914135d3fd4c3.jpg", title: "Notre cabine terracotta", caption: "Un espace chaleureux et intimiste à Livry-Gargan" },
+      { file: "https://www.hebergement-photo.fr/uploads/20261229/f6f9499083dc86927a49fccc9e05bc82970e5512.jpg", title: "Extension cils — Wet look", caption: "Effet mouillé structuré by Chareenat" },
+      { file: "https://www.hebergement-photo.fr/uploads/20261229/156c2a0d42cd69819c56cb99dfbad235208f4fc7.jpg", title: "Rehaussement technique Corée", caption: "Courbure naturelle + soin kératine offert" },
+      { file: "https://www.hebergement-photo.fr/uploads/20261229/1f35ce2ace4a60ca568542e66b1184ad252d787c.jpg", title: "Sourcils Combo", caption: "Maquillage permanent poils à poils & poudré" },
+      { file: "https://www.hebergement-photo.fr/uploads/20261229/ef203bd1ee14e14813dac53e68c8c7955e9ef567.jpg", title: "Nano Baby Lips", caption: "Encre organique, correction lèvres foncées" },
+      { file: "https://i.postimg.cc/qBx55hRw/9957F6C8-40D6-4E02-8425-B2912EE57A7E.jpg", title: "Détatouage As Company", caption: "Avant / après prestation" }
+    ];
+
+    let activeCategory = SERVICES_DATA[0].id;
+
+    /**
+     * Affiche un bloc terracotta/beige élégant si une image locale n'est pas encore déposée
+     */
+    function handleImageError(imgEl, expectedPath, label) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      parent.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-sand via-blush/60 to-terracotta/25 text-espresso">
+          <div class="w-12 h-12 rounded-2xl bg-white/75 border border-terracotta/25 flex items-center justify-center text-terracotta mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <p class="font-serif-display text-lg font-semibold leading-snug">${label}</p>
+          <p class="mt-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-white/75 border border-terracotta/25 text-terracottaDark">
+            Déposez ${expectedPath}
+          </p>
+        </div>
+      `;
+    }
+
+    /**
+     * Construit dynamiquement les liens externes Google Maps, Waze et Instagram
+     */
+    function buildExternalLinks() {
+      const encodedAddress = encodeURIComponent(SALON_CONFIG.address);
+      const instagramUrl = "https://www.instagram.com/" + encodeURIComponent(SALON_CONFIG.instagramHandle) + "/";
+      const googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodedAddress;
+      const wazeUrl = "https://waze.com/ul?q=" + encodedAddress + "&navigate=yes";
+
+      document.querySelectorAll("[data-instagram-link]").forEach(el => {
+        el.setAttribute("href", instagramUrl);
+      });
+      document.getElementById("gmaps-link").setAttribute("href", googleMapsUrl);
+      document.getElementById("waze-link").setAttribute("href", wazeUrl);
+    }
+
+    /**
+     * Construit un lien sms: pré-rempli
+     */
+    function buildSmsHref(message) {
+      return `sms:${SALON_CONFIG.phoneIntl}?body=${encodeURIComponent(message)}`;
+    }
+
+    /**
+     * Affiche un toast discret (remplace alert)
+     */
+    let toastTimer;
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = text;
+      toast.classList.remove("opacity-0", "translate-y-2", "pointer-events-none");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2", "pointer-events-none");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2600);
+    }
+
+    /**
+     * Copie le numéro dans le presse-papiers (compatible iFrame)
+     */
+    function copyPhoneNumber() {
+      const ta = document.createElement("textarea");
+      ta.value = SALON_CONFIG.phoneDisplay;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Numéro copié !");
+      } catch (e) {
+        showToast("Copie impossible sur ce navigateur.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /**
+     * Met à jour l'aperçu temps réel du SMS et le href du bouton d'envoi
+     */
+    function updateSmsBuilder() {
+      const name = document.getElementById("client-name").value.trim();
+      const service = document.getElementById("client-service").value;
+      const slot = document.getElementById("client-slot").value.trim();
+      const note = document.getElementById("client-note").value.trim();
+
+      let msg = `Bonjour, je souhaiterais prendre rendez-vous au ${SALON_CONFIG.name}`;
+      if (name) msg += ` (je suis ${name})`;
+      if (service) msg += ` pour : ${service}.`;
+      else msg += `.`;
+      if (slot) msg += ` Créneau souhaité : ${slot}.`;
+      if (note) msg += ` Note : ${note}.`;
+      msg += ` Merci !`;
+
+      document.getElementById("sms-preview").value = msg;
+      document.getElementById("send-sms-btn").setAttribute("href", buildSmsHref(msg));
+    }
+
+    /**
+     * Pré-sélectionne un soin et scrolle vers le formulaire SMS
+     */
+    function selectServiceForSms(serviceName) {
+      document.getElementById("client-service").value = serviceName;
+      updateSmsBuilder();
+      document.getElementById("reservation").scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(`"${serviceName}" sélectionné`);
+    }
+
+    /**
+     * Affiche les onglets de catégories
+     */
+    function renderTabs() {
+      document.getElementById("category-tabs").innerHTML = SERVICES_DATA.map(cat => `
+        <button type="button"
+                onclick="switchCategory('${cat.id}')"
+                class="tab-btn ${cat.id === activeCategory ? 'active' : 'bg-cream text-espresso border-sand hover:border-terracotta/50'} px-5 py-2.5 rounded-full border text-xs sm:text-sm font-medium transition-all">
+          ${cat.label}
+        </button>
+      `).join("");
+    }
+
+    /**
+     * Affiche les cartes de prestations pour la catégorie active
+     */
+    function renderServices() {
+      const cat = SERVICES_DATA.find(c => c.id === activeCategory);
+      document.getElementById("services-grid").innerHTML = cat.items.map(item => `
+        <div class="bg-cream rounded-2xl p-6 border border-sand hover:border-terracotta/45 hover:shadow-card transition-all flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-serif-display text-xl sm:text-2xl font-semibold text-espresso leading-snug">${item.name}</h3>
+              <span class="text-sm sm:text-base font-bold text-terracotta shrink-0">${item.price}</span>
+            </div>
+            <p class="mt-2 text-xs sm:text-sm text-muted font-light leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-sand/80 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs text-muted">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-terracotta"></i>
+              ${item.duration}
+            </span>
+            <button type="button"
+                    onclick="selectServiceForSms('${item.name.replace(/'/g, "\\'")}')"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-sand hover:bg-espresso hover:text-cream hover:border-espresso text-xs font-medium text-espresso transition-all">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+              Réserver ce soin
+            </button>
+          </div>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function switchCategory(id) {
+      activeCategory = id;
+      renderTabs();
+      renderServices();
+    }
+
+    /**
+     * Remplit le menu déroulant des prestations dans le formulaire SMS
+     */
+    function populateServiceSelect() {
+      const select = document.getElementById("client-service");
+      let html = "";
+      SERVICES_DATA.forEach(cat => {
+        html += `<optgroup label="${cat.label}">`;
+        cat.items.forEach(item => {
+          html += `<option value="${item.name}">${item.name} (${item.price})</option>`;
+        });
+        html += `</optgroup>`;
+      });
+      select.innerHTML = html;
+    }
+
+    /**
+     * Affiche la galerie Avant / Après
+     */
+    function renderGallery() {
+      document.getElementById("gallery-grid").innerHTML = GALLERY_ITEMS.map(item => `
+        <figure class="group relative aspect-[4/5] rounded-3xl overflow-hidden border-2 border-white shadow-card bg-sand">
+          <img src="${item.file}"
+               alt="${item.title}"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+               onerror="handleImageError(this, '${item.file}', '${item.title.replace(/'/g, "\\'")}')" />
+          <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-espresso/85 via-espresso/45 to-transparent text-cream opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
+            <p class="font-serif-display text-lg font-semibold leading-tight">${item.title}</p>
+            <p class="text-[11px] text-cream/85 mt-0.5">${item.caption}</p>
+          </figcaption>
+        </figure>
+      `).join("");
+    }
+
+    /**
+     * Affiche les horaires d'ouverture
+     */
+    function renderHours() {
+      document.getElementById("hours-list").innerHTML = SALON_CONFIG.horaires.map(h => `
+        <li class="py-2.5 flex items-center justify-between">
+          <span class="font-medium text-espresso">${h.day}</span>
+          <span class="${h.hours === 'Fermé' ? 'text-terracotta font-medium' : 'text-muted'}">${h.hours}</span>
+        </li>
+      `).join("");
+    }
+
+    /**
+     * Initialise les animations douces au scroll avec IntersectionObserver
+     */
+    function setupRevealObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    }
+
+    // Initialisation au chargement du DOM
+    window.addEventListener("DOMContentLoaded", () => {
+      document.title = `${SALON_CONFIG.name} — ${SALON_CONFIG.subtitle} | Livry-Gargan`;
+      document.querySelectorAll(".brand-name").forEach(el => el.textContent = SALON_CONFIG.name);
+      document.querySelectorAll(".brand-sub").forEach(el => el.textContent = SALON_CONFIG.subtitle);
+      document.querySelectorAll(".brand-badge").forEach(el => el.textContent = SALON_CONFIG.badge);
+      document.querySelectorAll(".brand-phone").forEach(el => el.textContent = SALON_CONFIG.phoneDisplay);
+      document.querySelectorAll(".brand-address").forEach(el => el.textContent = SALON_CONFIG.address);
+      document.querySelectorAll(".brand-ig").forEach(el => el.textContent = SALON_CONFIG.instagramHandle);
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+
+      const quickSms = `Bonjour, je souhaiterais prendre rendez-vous au ${SALON_CONFIG.name}. Quelles sont vos prochaines disponibilités ?`;
+      document.getElementById("mobile-sticky-sms").setAttribute("href", buildSmsHref(quickSms));
+
+      buildExternalLinks();
+      renderTabs();
+      renderServices();
+      populateServiceSelect();
+      renderGallery();
+      renderHours();
+      updateSmsBuilder();
+      setupRevealObserver();
+
+      // Menu mobile
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+      document.querySelectorAll(".mobile-link").forEach(link => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // Formulaire SMS & copie du numéro
+      ["client-name", "client-service", "client-slot", "client-note"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateSmsBuilder);
+        document.getElementById(id).addEventListener("change", updateSmsBuilder);
+      });
+      document.getElementById("copy-phone-btn").addEventListener("click", copyPhoneNumber);
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
